@@ -3,18 +3,13 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مهمة إنقاذ موارد الأرض</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
-:root{--navy:#17345c;--blue:#168bd2;--green:#269b68;--gold:#ffc83d}
+:root{--navy:#17345c;--blue:#168bd2;--green:#269b68;--gold:#ffc83d;--paper:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui;color:var(--navy);background:linear-gradient(180deg,#b8edff,#e9faff 42%,#dff6e8);min-height:100vh}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:linear-gradient(180deg,#b8edff,#e9faff 42%,#dff6e8);min-height:100vh}
 header{text-align:center;padding:18px 14px 10px}
 h1{font-size:clamp(25px,6vw,38px);margin:4px 0;color:#126fae}
 header p{margin:4px 0;font-weight:700}
@@ -34,9 +29,27 @@ model-viewer{width:100%;height:300px;background:radial-gradient(ellipse,#fff,#d8
 .arbutton{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ff9b37;color:white;border:0;border-radius:15px;padding:10px 16px;font-weight:800}
 .mvbox{position:relative}
 .note{font-size:14px;text-align:center;margin:6px 0;color:#49647a}
+.interactive-demo{margin-top:10px;padding:14px;background:#f0fff5;border:2px solid #a9dfbd;border-radius:16px;text-align:center}
+.demo-scene{min-height:100px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:48px}
+.demo-object{display:inline-block;transition:transform .6s}
+.demo-object.animate{animation:pop .7s ease}
+.conveyor{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;background:repeating-linear-gradient(90deg,#e7eef2 0 18px,#d5e1e8 18px 36px);border-radius:14px;margin:10px 0;overflow:hidden}
+.recycled{font-size:42px;display:inline-block}
+.recycled.process{animation:process .9s ease-in-out}
+@keyframes pop{0%{transform:scale(.7) rotate(-15deg)}60%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes process{0%{transform:translateX(0) scale(1)}50%{transform:translateX(35px) scale(.65);opacity:.5}100%{transform:translateX(0) scale(1);opacity:1}}
+.water-play{margin-top:10px;padding:14px;background:#eaf9ff;border:2px solid #9bd8ef;border-radius:16px;text-align:center}
+.water-visual{height:74px;display:flex;justify-content:center;align-items:flex-start;gap:5px;overflow:hidden;margin:4px auto 8px}
+.stream{width:9px;height:62px;border-radius:10px;background:linear-gradient(#62d7ff,#168bd2);animation:flow .45s linear infinite;transform-origin:top}
+.stream:nth-child(2){animation-delay:.12s}.stream:nth-child(3){animation-delay:.24s}
+.water-visual.off .stream{animation:none;transform:scaleY(0);opacity:0}
+@keyframes flow{0%{transform:scaleY(.65);opacity:.65}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.75);opacity:.8}}
+.tapbtn{border:0;border-radius:14px;background:#168bd2;color:white;font:800 17px system-ui;padding:12px 18px;cursor:pointer}
+.tapbtn.closed{background:#269b68}.sound-note{font-size:13px;color:#49647a;margin:6px 0 0}
 .task{background:#f2fbff;border-radius:17px;padding:14px;border:1px solid #cceaf5}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
 .choice{background:white;border:2px solid #c9dfe9;border-radius:14px;padding:12px;font-size:17px;font-weight:750;color:#234a68;cursor:pointer}
+.choice:focus,.choice:hover{border-color:#168bd2;background:#effaff}
 .choice.correct{background:#e1f8e9;border-color:#31a66b}
 .choice.wrong{background:#fff0ec;border-color:#e27b65}
 .btn{background:#168bd2;color:white;box-shadow:0 4px 0 #09649e;margin:4px}
@@ -54,7 +67,7 @@ model-viewer{width:100%;height:300px;background:radial-gradient(ellipse,#fff,#d8
 .certificate{text-align:center;border:7px double #e6b82e;background:#fffdf3;padding:25px;border-radius:18px}
 .certificate h2{color:#b27b00;font-size:30px}
 footer{text-align:center;font-size:13px;padding:10px;color:#527087}
-@media(min-width:650px){.scene{grid-template-columns:1fr 1fr;align-items:center}model-viewer{height:330px}}
+@media(min-width:650px){.scene{grid-template-columns:1fr 1fr;align-items:center}model-viewer{height:330px}.choices{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -72,6 +85,7 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 <button data-stage="1">♻️ إعادة الاستخدام</button>
 <button data-stage="2">🏭 التدوير</button>
 </nav>
+
 <section class="panel" id="stage0">
 <h2>💧 المرحلة الأولى: أنقذ الماء</h2>
 <div class="scene">
@@ -82,6 +96,12 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 <div class="note">حرّك المجسم بإصبعك، أو اضغط زر الكاميرا لتجربته في المكان حولك.</div>
 </div>
 <div class="task">
+<div class="water-play">
+<strong>جرّب بنفسك: هل تستطيع إيقاف هدر الماء؟</strong>
+<div class="water-visual" id="waterVisual" aria-label="ماء متدفق"><span class="stream"></span><span class="stream"></span><span class="stream"></span></div>
+<button class="tapbtn" id="tapFaucet" type="button">🚰 اضغط لإغلاق الصنبور</button>
+<p class="sound-note" id="waterSoundNote">🔊 اضغط الزر لتسمع صوت الماء ثم إغلاقه.</p>
+</div>
 <p><b>المهمة:</b> تخيّل أن الصنبور مفتوح وأنت تنظف أسنانك. ماذا تفعل؟</p>
 <div class="choices" id="q0">
 <button class="choice" data-correct="false">أترك الماء يجري</button>
@@ -92,6 +112,7 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 </div>
 </div>
 </section>
+
 <section class="panel hidden" id="stage1">
 <h2>♻️ المرحلة الثانية: أعطِ الأشياء حياة جديدة</h2>
 <div class="scene">
@@ -102,6 +123,12 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 <div class="note">جرّب عرض المجسم في غرفتك باستخدام كاميرا جهازك.</div>
 </div>
 <div class="task">
+<div class="interactive-demo">
+<strong>🎨 جرّب إعادة الاستخدام</strong>
+<div class="demo-scene"><span id="oldBottle" class="demo-object">🧴</span><span>➡️</span><span id="newPlant" class="demo-object">🪴</span></div>
+<button class="tapbtn" id="reuseBtn" type="button" style="background:#269b68">حوّل الزجاجة إلى أصيص</button>
+<p class="sound-note" id="reuseNote">اضغط لتشاهد التحوّل وتسمع صوت النجاح 🔊</p>
+</div>
 <p><b>المهمة:</b> عندنا علبة أو زجاجة فارغة ونظيفة. كيف نقدر نستفيد منها مرة ثانية؟</p>
 <div class="choices" id="q1">
 <button class="choice" data-correct="true">نحوّلها إلى أصيص نبات</button>
@@ -112,6 +139,7 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 </div>
 </div>
 </section>
+
 <section class="panel hidden" id="stage2">
 <h2>🏭 المرحلة الثالثة: أبطال التدوير</h2>
 <div class="scene">
@@ -122,6 +150,12 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 <div class="note">شاهد المجسم ثلاثي الأبعاد، ثم أكمل مهمة التصنيف.</div>
 </div>
 <div class="task">
+<div class="interactive-demo" style="background:#f5f8ff;border-color:#b9c9ed">
+<strong>🏭 شغّل آلة التدوير</strong>
+<div class="conveyor"><span>📦</span><span id="recycleObject" class="recycled">♻️</span><span>🏭</span></div>
+<button class="tapbtn" id="recycleBtn" type="button" style="background:#6556b8">شغّل آلة التدوير</button>
+<p class="sound-note" id="recycleNote">اسمع صوت الآلة وشاهد حركة التدوير 🔊</p>
+</div>
 <p><b>المهمة:</b> اختر الحاوية المناسبة لكل شيء. اضغط على الشيء ثم اختر حاويته.</p>
 <div class="items" id="items">
 <button class="item" data-item="ورقة" data-bin="ورق">📄 ورقة</button>
@@ -138,6 +172,7 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 </div>
 </div>
 </section>
+
 <section class="panel hidden" id="win">
 <div class="certificate">
 <div style="font-size:48px">🏆🌍⭐</div>
@@ -152,66 +187,170 @@ footer{text-align:center;font-size:13px;padding:10px;color:#527087}
 </section>
 <footer>تعلم، جرّب، وحافظ على موارد الأرض 🌱</footer>
 </div>
+
 <script>
 let score=0, current=0, selectedItem=null, sorted=new Set();
+const totalStages=3;
+
 function update(){
-document.getElementById('score').textContent=score;
-document.getElementById('stageLabel').textContent=`المرحلة ${Math.min(current+1,3)} من 3`;
-document.getElementById('fill').style.width=(current/3*100)+'%';
+ document.getElementById('score').textContent=score;
+ document.getElementById('stageLabel').textContent=`المرحلة ${Math.min(current+1,3)} من 3`;
+ document.getElementById('fill').style.width=(current/3*100)+'%';
 }
+
 function showStage(n){
-current=n;
-[0,1,2].forEach(i=>document.getElementById('stage'+i).classList.toggle('hidden',i!==n));
-document.getElementById('win').classList.add('hidden');
-document.querySelectorAll('.steps button').forEach((b,i)=>b.classList.toggle('active',i===n));
-update();window.scrollTo({top:0,behavior:'smooth'});
+ current=n;
+ [0,1,2].forEach(i=>document.getElementById('stage'+i).classList.toggle('hidden',i!==n));
+ document.getElementById('win').classList.add('hidden');
+ document.querySelectorAll('.steps button').forEach((b,i)=>b.classList.toggle('active',i===n));
+ update();window.scrollTo({top:0,behavior:'smooth'});
 }
+
 document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.stage);if(n<=current)showStage(n)}));
+
 [0,1].forEach(i=>{
-document.querySelectorAll(`#q${i} .choice`).forEach(btn=>btn.addEventListener('click',()=>{
-const box=document.getElementById('q'+i);
-if(box.dataset.done)return;
-box.dataset.done='1';
-const good=btn.dataset.correct==='true';
-btn.classList.add(good?'correct':'wrong');
-document.getElementById('f'+i).textContent=good?'أحسنت! إجابة صحيحة ⭐':'حاول مرة ثانية في المرة القادمة. تذكّر نحافظ على مواردنا!';
-if(good)score+=2;
-document.getElementById('next'+i).disabled=false;update();
-}));
+ document.querySelectorAll(`#q${i} .choice`).forEach(btn=>btn.addEventListener('click',()=>{
+  const box=document.getElementById('q'+i);
+  if(box.dataset.done)return;
+  box.dataset.done='1';
+  const good=btn.dataset.correct==='true';
+  btn.classList.add(good?'correct':'wrong');
+  document.getElementById('f'+i).textContent=good?'أحسنت! إجابة صحيحة ⭐':'حاول مرة ثانية في المرة القادمة. تذكّر نحافظ على مواردنا!';
+  if(good)score+=2;
+  document.getElementById('next'+i).disabled=false;update();
+ }));
 });
+
 document.getElementById('next0').onclick=()=>showStage(1);
 document.getElementById('next1').onclick=()=>showStage(2);
+
 document.querySelectorAll('#items .item').forEach(b=>b.addEventListener('click',()=>{
-selectedItem=b;
-document.querySelectorAll('#items .item').forEach(x=>x.style.outline='');
-b.style.outline='3px solid #168bd2';
-document.getElementById('f2').textContent='اختر الحاوية المناسبة للعنصر المحدد.';
+ selectedItem=b;
+ document.querySelectorAll('#items .item').forEach(x=>x.style.outline='');
+ b.style.outline='3px solid #168bd2';
+ document.getElementById('f2').textContent='اختر الحاوية المناسبة للعنصر المحدد.';
 }));
+
 document.querySelectorAll('[data-binpick]').forEach(b=>b.addEventListener('click',()=>{
-if(!selectedItem){document.getElementById('f2').textContent='اختر شيئًا أولًا.';return}
-const item=selectedItem.dataset.item, right=selectedItem.dataset.bin, chosen=b.dataset.binpick;
-if(sorted.has(item))return;
-if(right===chosen){
-sorted.add(item);score+=1;
-const target=chosen==='ورق'?'paperBin':chosen==='بلاستيك'?'plasticBin':'metalBin';
-document.getElementById(target).textContent=item+' ✓';
-selectedItem.disabled=true;selectedItem.style.opacity='.5';selectedItem=null;
-document.getElementById('f2').textContent='ممتاز! تصنيف صحيح ⭐';
-}else{
-document.getElementById('f2').textContent='مو الحاوية المناسبة، جرّب مرة ثانية.';
-}
-update();
-if(sorted.size===3)document.getElementById('finish').disabled=false;
+ if(!selectedItem){document.getElementById('f2').textContent='اختر شيئًا أولًا.';return}
+ const item=selectedItem.dataset.item, right=selectedItem.dataset.bin, chosen=b.dataset.binpick;
+ if(sorted.has(item))return;
+ if(right===chosen){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+  if(audioCtx?.state==='suspended')audioCtx.resume();
+  clickSound(820,.16);
+  sorted.add(item);score+=1;
+  const target=chosen==='ورق'?'paperBin':chosen==='بلاستيك'?'plasticBin':'metalBin';
+  document.getElementById(target).textContent=item+' ✓';
+  selectedItem.disabled=true;selectedItem.style.opacity='.5';selectedItem=null;
+  document.getElementById('f2').textContent='ممتاز! تصنيف صحيح ⭐';
+ }else{
+  document.getElementById('f2').textContent='مو الحاوية المناسبة، جرّب مرة ثانية.';
+ }
+ update();
+ if(sorted.size===3)document.getElementById('finish').disabled=false;
 }));
+
 document.getElementById('finish').onclick=()=>{
-score=Math.min(score,7);
-document.getElementById('finalScore').textContent=score;
-document.getElementById('stage2').classList.add('hidden');
-document.getElementById('win').classList.remove('hidden');
-document.getElementById('fill').style.width='100%';
-document.getElementById('stageLabel').textContent='اكتملت جميع المراحل!';
-window.scrollTo({top:0,behavior:'smooth'});
+ score=Math.min(score,7);
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('stage2').classList.add('hidden');
+ document.getElementById('win').classList.remove('hidden');
+ document.getElementById('fill').style.width='100%';
+ document.getElementById('stageLabel').textContent='اكتملت جميع المراحل!';
+ window.scrollTo({top:0,behavior:'smooth'});
 };
+
+// مؤثرات صوتية تُنشأ داخل المتصفح، ولا تحتاج إلى ملفات صوت إضافية.
+let audioCtx=null, waterSource=null, waterGain=null, faucetClosed=false;
+
+function startWaterSound(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!audioCtx)audioCtx=new AC();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ if(waterSource)return;
+ const buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*0.22;
+ const filter=audioCtx.createBiquadFilter();
+ filter.type='lowpass';filter.frequency.value=850;
+ waterSource=audioCtx.createBufferSource();waterSource.buffer=buffer;waterSource.loop=true;
+ waterGain=audioCtx.createGain();waterGain.gain.value=0.10;
+ waterSource.connect(filter);filter.connect(waterGain);waterGain.connect(audioCtx.destination);
+ waterSource.start();
+}
+
+function stopWaterSound(){
+ if(waterGain&&audioCtx){
+  waterGain.gain.setTargetAtTime(0,audioCtx.currentTime,0.04);
+  setTimeout(()=>{try{waterSource&&waterSource.stop()}catch(e){}waterSource=null;waterGain=null},180);
+ }
+}
+
+function clickSound(freq=520,duration=.09){
+ if(!audioCtx)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.type='sine';o.frequency.value=freq;
+ g.gain.setValueAtTime(.12,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+ o.connect(g);g.connect(audioCtx.destination);
+ o.start();o.stop(audioCtx.currentTime+duration);
+}
+
+const tapFaucet=document.getElementById('tapFaucet');
+if(tapFaucet){
+ tapFaucet.addEventListener('click',()=>{
+  if(!faucetClosed){
+   startWaterSound();clickSound(650,.08);
+   setTimeout(()=>{stopWaterSound();clickSound(260,.16)},220);
+   faucetClosed=true;
+   document.getElementById('waterVisual').classList.add('off');
+   tapFaucet.classList.add('closed');
+   tapFaucet.textContent='✅ أحسنت! أغلقت الصنبور';
+   document.getElementById('waterSoundNote').textContent='🔇 توقف صوت الماء! وفّرت الماء. ⭐';
+  }else{
+   faucetClosed=false;
+   document.getElementById('waterVisual').classList.remove('off');
+   tapFaucet.classList.remove('closed');
+   tapFaucet.textContent='🚰 اضغط لإغلاق الصنبور';
+   document.getElementById('waterSoundNote').textContent='🔊 الماء يجري من جديد.';
+   startWaterSound();
+  }
+ });
+}
+
+// مؤثرات المرحلة الثانية والثالثة: التحويل إلى أصيص وتشغيل آلة التدوير.
+document.getElementById('reuseBtn')?.addEventListener('click',()=>{
+ const bottle=document.getElementById('oldBottle'), plant=document.getElementById('newPlant');
+ bottle.textContent='🪴';
+ bottle.classList.remove('animate');void bottle.offsetWidth;bottle.classList.add('animate');
+ plant.classList.remove('animate');void plant.offsetWidth;plant.classList.add('animate');
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+ if(audioCtx?.state==='suspended')audioCtx.resume();
+ clickSound(740,.13);setTimeout(()=>clickSound(920,.18),150);
+ document.getElementById('reuseNote').textContent='🌱 رائع! أصبحت الزجاجة أصيصًا جديدًا.';
+});
+
+document.getElementById('recycleBtn')?.addEventListener('click',()=>{
+ const obj=document.getElementById('recycleObject');
+ obj.classList.remove('process');void obj.offsetWidth;obj.classList.add('process');
+ if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+ if(audioCtx?.state==='suspended')audioCtx.resume();
+ clickSound(180,.16);
+ setTimeout(()=>clickSound(360,.12),180);
+ setTimeout(()=>clickSound(520,.16),340);
+ document.getElementById('recycleNote').textContent='✨ تمت عملية التدوير! تحوّلت المواد لتُستخدم من جديد.';
+});
+
+// أصوات تشجيعية عند الإجابات الصحيحة وعند فرز المواد.
+[0,1].forEach(i=>document.querySelectorAll(`#q${i} .choice`).forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.dataset.correct==='true'){
+  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC();}
+  if(audioCtx?.state==='suspended')audioCtx.resume();
+  clickSound(880,.18);
+ }
+})));
+
 update();
 </script>
 </body>
