@@ -1,53 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الواقع المعزز – مهمة إنقاذ موارد الأرض</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<title>مهمة إنقاذ موارد الأرض</title>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 <style>
+:root{--navy:#17345c;--blue:#168bd2;--green:#269b68;--gold:#ffc83d}
 *{box-sizing:border-box}
-body{margin:0;min-height:100dvh;font:18px/1.5 'Baloo Bhaijaan 2',system-ui,sans-serif;color:#1c2a52;background:linear-gradient(#36b9ff,#bdf0ff);display:flex;flex-direction:column}
-h1{margin:12px 16px 4px;font-size:clamp(22px,5vw,34px);line-height:1.2;color:#fff;text-shadow:0 3px 0 #1a7fc4;text-align:center}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 12px 10px}
-nav a{min-height:48px;display:inline-flex;align-items:center;padding:4px 18px;border-radius:18px;background:#fff;color:#1a7fc4;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #0002}
-nav a.on{background:#ffd43b;color:#1c2a52}
-model-viewer{flex:1;width:100%;min-height:62vh;background:radial-gradient(ellipse at 50% 35%,#fff,#d7f1ff 60%,#b4e2fb);--poster-color:transparent}
-.arb{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);min-height:60px;padding:8px 28px;border:0;border-radius:22px;background:linear-gradient(#ffa94d,#ff8a2a);color:#fff;font:800 21px 'Baloo Bhaijaan 2',system-ui,sans-serif;box-shadow:0 7px 0 #cf5f0a;white-space:nowrap;cursor:pointer}
-.arb:active{transform:translateX(-50%) translateY(5px);box-shadow:0 2px 0 #cf5f0a}
-#note{text-align:center;margin:10px 16px 16px;font-weight:600;background:#ffffffcc;border-radius:16px;padding:8px 14px}
+body{margin:0;font-family:system-ui;color:var(--navy);background:linear-gradient(180deg,#b8edff,#e9faff 42%,#dff6e8);min-height:100vh}
+header{text-align:center;padding:18px 14px 10px}
+h1{font-size:clamp(25px,6vw,38px);margin:4px 0;color:#126fae}
+header p{margin:4px 0;font-weight:700}
+.wrap{max-width:850px;margin:auto;padding:10px 14px 36px}
+.progressbox,.panel{background:#ffffffed;border:2px solid #c7e8f4;border-radius:22px;padding:15px;margin:12px 0;box-shadow:0 5px 0 #17345c12}
+.progressrow{display:flex;justify-content:space-between;gap:8px;font-weight:800;flex-wrap:wrap}
+.track{height:13px;background:#e4edf3;border-radius:20px;overflow:hidden;margin-top:9px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#38b879,#a7dc4b);transition:width .3s}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.steps button,.btn{border:0;border-radius:15px;padding:11px 15px;font:700 16px system-ui;cursor:pointer}
+.steps button{background:#fff;color:#23618a;border:2px solid #c6e3f1}
+.steps button.active{background:var(--gold);border-color:#e5a91d;color:#473500}
+h2{margin:2px 0 8px;font-size:24px}
+p{line-height:1.7}
+.scene{display:grid;grid-template-columns:1fr;gap:12px}
+model-viewer{width:100%;height:300px;background:radial-gradient(ellipse,#fff,#d8f2ff);border-radius:18px;border:2px solid #c6e8f5}
+.arbutton{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ff9b37;color:white;border:0;border-radius:15px;padding:10px 16px;font-weight:800}
+.mvbox{position:relative}
+.note{font-size:14px;text-align:center;margin:6px 0;color:#49647a}
+.task{background:#f2fbff;border-radius:17px;padding:14px;border:1px solid #cceaf5}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.choice{background:white;border:2px solid #c9dfe9;border-radius:14px;padding:12px;font-size:17px;font-weight:750;color:#234a68;cursor:pointer}
+.choice.correct{background:#e1f8e9;border-color:#31a66b}
+.choice.wrong{background:#fff0ec;border-color:#e27b65}
+.btn{background:#168bd2;color:white;box-shadow:0 4px 0 #09649e;margin:4px}
+.btn.green{background:#269b68;box-shadow:0 4px 0 #167449}
+.btn.gold{background:#f5bd2d;color:#463600;box-shadow:0 4px 0 #c48d0c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.feedback{min-height:28px;font-weight:800;margin:8px 0}
+.score{font-weight:900;color:#167449}
+.hidden{display:none!important}
+.items{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.item{padding:10px 12px;background:#fff;border:2px solid #c8e0eb;border-radius:13px;font-weight:800;cursor:pointer}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bin{background:#f6fbff;border:2px dashed #7fb6d2;border-radius:14px;padding:12px 5px;text-align:center;min-height:80px;font-weight:800}
+.bin button{display:block;width:100%;margin-top:5px;border:0;border-radius:9px;padding:6px;background:#d9f0ff;color:#164b70;font-weight:800}
+.certificate{text-align:center;border:7px double #e6b82e;background:#fffdf3;padding:25px;border-radius:18px}
+.certificate h2{color:#b27b00;font-size:30px}
+footer{text-align:center;font-size:13px;padding:10px;color:#527087}
+@media(min-width:650px){.scene{grid-template-columns:1fr 1fr;align-items:center}model-viewer{height:330px}}
 </style>
 </head>
 <body>
-<h1 id="t">🌍 مهمة إنقاذ موارد الأرض</h1>
-<nav>
-<a href="?m=water" data-m="water">💧 صنبور الماء</a>
-<a href="?m=reuse" data-m="reuse">♻️ الأصيص وحافظة الأقلام</a>
-<a href="?m=factory" data-m="factory">🏭 مصنع التدوير</a>
+<header>
+<h1>🌍 مهمة إنقاذ موارد الأرض</h1>
+<p>يا أبطال! هل أنتم مستعدون نحافظ على موارد كوكبنا؟</p>
+</header>
+<div class="wrap">
+<section class="progressbox">
+<div class="progressrow"><span id="stageLabel">المرحلة 1 من 3</span><span class="score">⭐ نقاطك: <span id="score">0</span></span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+</section>
+<nav class="steps" aria-label="مراحل اللعبة">
+<button class="active" data-stage="0">💧 إنقاذ الماء</button>
+<button data-stage="1">♻️ إعادة الاستخدام</button>
+<button data-stage="2">🏭 التدوير</button>
 </nav>
-<model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.1" loading="eager" alt="مجسّم ثلاثي الأبعاد">
-<button slot="ar-button" class="arb">📷 افتحوا الكاميرا وضعوه أمامكم</button>
+<section class="panel" id="stage0">
+<h2>💧 المرحلة الأولى: أنقذ الماء</h2>
+<div class="scene">
+<div class="mvbox">
+<model-viewer src="models/water.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate shadow-intensity="1" alt="مجسم صنبور الماء">
+<button slot="ar-button" class="arbutton">📷 شاهد المجسم في الواقع المعزز</button>
 </model-viewer>
-<p id="note">⏳ نجهّز المجسّم…</p>
+<div class="note">حرّك المجسم بإصبعك، أو اضغط زر الكاميرا لتجربته في المكان حولك.</div>
+</div>
+<div class="task">
+<p><b>المهمة:</b> تخيّل أن الصنبور مفتوح وأنت تنظف أسنانك. ماذا تفعل؟</p>
+<div class="choices" id="q0">
+<button class="choice" data-correct="false">أترك الماء يجري</button>
+<button class="choice" data-correct="true">أغلق الصنبور</button>
+</div>
+<div class="feedback" id="f0"></div>
+<button class="btn" id="next0" disabled>انتقل للمرحلة التالية ←</button>
+</div>
+</div>
+</section>
+<section class="panel hidden" id="stage1">
+<h2>♻️ المرحلة الثانية: أعطِ الأشياء حياة جديدة</h2>
+<div class="scene">
+<div class="mvbox">
+<model-viewer src="models/reuse_ar.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate shadow-intensity="1" alt="مجسم إعادة الاستخدام">
+<button slot="ar-button" class="arbutton">📷 شاهد المجسم في الواقع المعزز</button>
+</model-viewer>
+<div class="note">جرّب عرض المجسم في غرفتك باستخدام كاميرا جهازك.</div>
+</div>
+<div class="task">
+<p><b>المهمة:</b> عندنا علبة أو زجاجة فارغة ونظيفة. كيف نقدر نستفيد منها مرة ثانية؟</p>
+<div class="choices" id="q1">
+<button class="choice" data-correct="true">نحوّلها إلى أصيص نبات</button>
+<button class="choice" data-correct="false">نرميها مباشرة</button>
+</div>
+<div class="feedback" id="f1"></div>
+<button class="btn" id="next1" disabled>انتقل للمرحلة التالية ←</button>
+</div>
+</div>
+</section>
+<section class="panel hidden" id="stage2">
+<h2>🏭 المرحلة الثالثة: أبطال التدوير</h2>
+<div class="scene">
+<div class="mvbox">
+<model-viewer src="models/factory.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate shadow-intensity="1" alt="مجسم مصنع التدوير">
+<button slot="ar-button" class="arbutton">📷 شاهد المجسم في الواقع المعزز</button>
+</model-viewer>
+<div class="note">شاهد المجسم ثلاثي الأبعاد، ثم أكمل مهمة التصنيف.</div>
+</div>
+<div class="task">
+<p><b>المهمة:</b> اختر الحاوية المناسبة لكل شيء. اضغط على الشيء ثم اختر حاويته.</p>
+<div class="items" id="items">
+<button class="item" data-item="ورقة" data-bin="ورق">📄 ورقة</button>
+<button class="item" data-item="قارورة بلاستيك" data-bin="بلاستيك">🧴 قارورة بلاستيك</button>
+<button class="item" data-item="علبة معدنية" data-bin="معدن">🥫 علبة معدنية</button>
+</div>
+<div class="bins">
+<div class="bin">📘 الورق<div id="paperBin"></div><button data-binpick="ورق">ضع هنا</button></div>
+<div class="bin">🟡 البلاستيك<div id="plasticBin"></div><button data-binpick="بلاستيك">ضع هنا</button></div>
+<div class="bin">⚙️ المعدن<div id="metalBin"></div><button data-binpick="معدن">ضع هنا</button></div>
+</div>
+<div class="feedback" id="f2"></div>
+<button class="btn green" id="finish" disabled>أنهِ المهمة 🏆</button>
+</div>
+</div>
+</section>
+<section class="panel hidden" id="win">
+<div class="certificate">
+<div style="font-size:48px">🏆🌍⭐</div>
+<h2>شهادة بطل المحافظة على موارد الأرض</h2>
+<p>أحسنت يا بطل!</p>
+<p>أكملت مهام المحافظة على الماء وإعادة الاستخدام والتدوير.</p>
+<p><b>مجموع نقاطك: <span id="finalScore">0</span> من 7</b></p>
+<p>أنت صديق للبيئة ومسؤول عن موارد الأرض 💚</p>
+<button class="btn gold" onclick="window.print()">🖨️ اطبع الشهادة</button>
+<button class="btn" onclick="location.reload()">العب من جديد</button>
+</div>
+</section>
+<footer>تعلم، جرّب، وحافظ على موارد الأرض 🌱</footer>
+</div>
 <script>
-{
-const M={water:['models/water.glb','💧 صنبور الماء'],reuse:['models/reuse_ar.glb','♻️ الأصيص وحافظة الأقلام'],factory:['models/factory.glb','🏭 مصنع التدوير']};
-const q=new URLSearchParams(location.search).get('m');
-const k=Object.prototype.hasOwnProperty.call(M,q)?q:'water';
-const mv=document.getElementById('mv'),note=document.getElementById('note');
-mv.src=M[k][0];mv.alt=M[k][1];
-document.getElementById('t').textContent=M[k][1]+' في الواقع المعزز';
-document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.m===k));
-mv.addEventListener('load',()=>{note.textContent=mv.canActivateAR
- ?'👆 حرّكوا المجسّم بإصبع وكبّروه بإصبعين، ثم اضغطوا زر الكاميرا ووجّهوها إلى الأرض أو الطاولة.'
- :'👆 حرّكوا المجسّم وكبّروه بأصابعكم. لعرضه في الغرفة افتحوا هذه الصفحة على آيفون أو آيباد (Safari) أو جوال أندرويد (Chrome).'});
-mv.addEventListener('error',()=>{note.textContent='😟 تعذّر تحميل المجسّم. تأكّدوا من الاتصال بالإنترنت ثم حدّثوا الصفحة.'});
-mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed')note.textContent='😟 لم تفتح الكاميرا. اسمحوا للمتصفح باستخدام الكاميرا ثم جرّبوا مرة أخرى.'});
-setTimeout(()=>{if(!customElements.get('model-viewer'))note.textContent='😟 تعذّر تحميل عارض المجسّمات. تأكّدوا من الاتصال بالإنترنت ثم حدّثوا الصفحة.'},10000);
+let score=0, current=0, selectedItem=null, sorted=new Set();
+function update(){
+document.getElementById('score').textContent=score;
+document.getElementById('stageLabel').textContent=`المرحلة ${Math.min(current+1,3)} من 3`;
+document.getElementById('fill').style.width=(current/3*100)+'%';
 }
+function showStage(n){
+current=n;
+[0,1,2].forEach(i=>document.getElementById('stage'+i).classList.toggle('hidden',i!==n));
+document.getElementById('win').classList.add('hidden');
+document.querySelectorAll('.steps button').forEach((b,i)=>b.classList.toggle('active',i===n));
+update();window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.stage);if(n<=current)showStage(n)}));
+[0,1].forEach(i=>{
+document.querySelectorAll(`#q${i} .choice`).forEach(btn=>btn.addEventListener('click',()=>{
+const box=document.getElementById('q'+i);
+if(box.dataset.done)return;
+box.dataset.done='1';
+const good=btn.dataset.correct==='true';
+btn.classList.add(good?'correct':'wrong');
+document.getElementById('f'+i).textContent=good?'أحسنت! إجابة صحيحة ⭐':'حاول مرة ثانية في المرة القادمة. تذكّر نحافظ على مواردنا!';
+if(good)score+=2;
+document.getElementById('next'+i).disabled=false;update();
+}));
+});
+document.getElementById('next0').onclick=()=>showStage(1);
+document.getElementById('next1').onclick=()=>showStage(2);
+document.querySelectorAll('#items .item').forEach(b=>b.addEventListener('click',()=>{
+selectedItem=b;
+document.querySelectorAll('#items .item').forEach(x=>x.style.outline='');
+b.style.outline='3px solid #168bd2';
+document.getElementById('f2').textContent='اختر الحاوية المناسبة للعنصر المحدد.';
+}));
+document.querySelectorAll('[data-binpick]').forEach(b=>b.addEventListener('click',()=>{
+if(!selectedItem){document.getElementById('f2').textContent='اختر شيئًا أولًا.';return}
+const item=selectedItem.dataset.item, right=selectedItem.dataset.bin, chosen=b.dataset.binpick;
+if(sorted.has(item))return;
+if(right===chosen){
+sorted.add(item);score+=1;
+const target=chosen==='ورق'?'paperBin':chosen==='بلاستيك'?'plasticBin':'metalBin';
+document.getElementById(target).textContent=item+' ✓';
+selectedItem.disabled=true;selectedItem.style.opacity='.5';selectedItem=null;
+document.getElementById('f2').textContent='ممتاز! تصنيف صحيح ⭐';
+}else{
+document.getElementById('f2').textContent='مو الحاوية المناسبة، جرّب مرة ثانية.';
+}
+update();
+if(sorted.size===3)document.getElementById('finish').disabled=false;
+}));
+document.getElementById('finish').onclick=()=>{
+score=Math.min(score,7);
+document.getElementById('finalScore').textContent=score;
+document.getElementById('stage2').classList.add('hidden');
+document.getElementById('win').classList.remove('hidden');
+document.getElementById('fill').style.width='100%';
+document.getElementById('stageLabel').textContent='اكتملت جميع المراحل!';
+window.scrollTo({top:0,behavior:'smooth'});
+};
+update();
 </script>
 </body>
 </html>
