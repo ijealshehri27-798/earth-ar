@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الواقع المعزز – مهمة إنقاذ موارد الأرض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;font:18px/1.5 'Baloo Bhaijaan 2',system-ui,sans-serif;color:#1c2a52;background:linear-gradient(#36b9ff,#bdf0ff);display:flex;flex-direction:column}
+h1{margin:12px 16px 4px;font-size:clamp(22px,5vw,34px);line-height:1.2;color:#fff;text-shadow:0 3px 0 #1a7fc4;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 12px 10px}
+nav a{min-height:48px;display:inline-flex;align-items:center;padding:4px 18px;border-radius:18px;background:#fff;color:#1a7fc4;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #0002}
+nav a.on{background:#ffd43b;color:#1c2a52}
+model-viewer{flex:1;width:100%;min-height:62vh;background:radial-gradient(ellipse at 50% 35%,#fff,#d7f1ff 60%,#b4e2fb);--poster-color:transparent}
+.arb{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);min-height:60px;padding:8px 28px;border:0;border-radius:22px;background:linear-gradient(#ffa94d,#ff8a2a);color:#fff;font:800 21px 'Baloo Bhaijaan 2',system-ui,sans-serif;box-shadow:0 7px 0 #cf5f0a;white-space:nowrap;cursor:pointer}
+.arb:active{transform:translateX(-50%) translateY(5px);box-shadow:0 2px 0 #cf5f0a}
+#note{text-align:center;margin:10px 16px 16px;font-weight:600;background:#ffffffcc;border-radius:16px;padding:8px 14px}
+</style>
+</head>
+<body>
+<h1 id="t">🌍 مهمة إنقاذ موارد الأرض</h1>
+<nav>
+<a href="?m=water" data-m="water">💧 صنبور الماء</a>
+<a href="?m=reuse" data-m="reuse">♻️ الأصيص وحافظة الأقلام</a>
+<a href="?m=factory" data-m="factory">🏭 مصنع التدوير</a>
+</nav>
+<model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.1" loading="eager" alt="مجسّم ثلاثي الأبعاد">
+<button slot="ar-button" class="arb">📷 افتحوا الكاميرا وضعوه أمامكم</button>
+</model-viewer>
+<p id="note">⏳ نجهّز المجسّم…</p>
+<script>
+{
+const M={water:['models/water.glb','💧 صنبور الماء'],reuse:['models/reuse_ar.glb','♻️ الأصيص وحافظة الأقلام'],factory:['models/factory.glb','🏭 مصنع التدوير']};
+const q=new URLSearchParams(location.search).get('m');
+const k=Object.prototype.hasOwnProperty.call(M,q)?q:'water';
+const mv=document.getElementById('mv'),note=document.getElementById('note');
+mv.src=M[k][0];mv.alt=M[k][1];
+document.getElementById('t').textContent=M[k][1]+' في الواقع المعزز';
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.m===k));
+mv.addEventListener('load',()=>{note.textContent=mv.canActivateAR
+ ?'👆 حرّكوا المجسّم بإصبع وكبّروه بإصبعين، ثم اضغطوا زر الكاميرا ووجّهوها إلى الأرض أو الطاولة.'
+ :'👆 حرّكوا المجسّم وكبّروه بأصابعكم. لعرضه في الغرفة افتحوا هذه الصفحة على آيفون أو آيباد (Safari) أو جوال أندرويد (Chrome).'});
+mv.addEventListener('error',()=>{note.textContent='😟 تعذّر تحميل المجسّم. تأكّدوا من الاتصال بالإنترنت ثم حدّثوا الصفحة.'});
+mv.addEventListener('ar-status',e=>{if(e.detail.status==='failed')note.textContent='😟 لم تفتح الكاميرا. اسمحوا للمتصفح باستخدام الكاميرا ثم جرّبوا مرة أخرى.'});
+setTimeout(()=>{if(!customElements.get('model-viewer'))note.textContent='😟 تعذّر تحميل عارض المجسّمات. تأكّدوا من الاتصال بالإنترنت ثم حدّثوا الصفحة.'},10000);
+}
+</script>
+</body>
+</html>
